@@ -1,0 +1,74 @@
+<!-- gestion/templates/gestion/dashboard.html -->
+{% extends 'gestion/base.html' %}
+{% block title %}Dashboard - Autores y Libros{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1>Dashboard</h1>
+  <div>
+    <a class="btn btn-primary" href="{% url 'autor_create' %}">Nuevo Autor</a>
+    <a class="btn btn-primary" href="{% url 'libro_create' %}">Nuevo Libro</a>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-5">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Autores <small class="text-muted">({{ total_autores }})</small></h5>
+        <ul class="list-group list-group-flush">
+          {% for autor in autores %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <div>
+                <strong><a href="{% url 'autor_detail' autor.pk %}">{{ autor.nombre }}</a></strong><br>
+                <small>{{ autor.correo }} · {{ autor.nacionalidad }}</small>
+              </div>
+              <div class="btn-group">
+                <a class="btn btn-sm btn-outline-secondary" href="{% url 'autor_update' autor.pk %}">Editar</a>
+                <a class="btn btn-sm btn-outline-danger" href="{% url 'autor_delete' autor.pk %}">Eliminar</a>
+              </div>
+            </li>
+          {% empty %}
+            <li class="list-group-item">No hay autores.</li>
+          {% endfor %}
+        </ul>
+        <a class="btn btn-link mt-2" href="{% url 'autor_list' %}">Ver todos los autores</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-7">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Libros <small class="text-muted">({{ total_libros }})</small></h5>
+        <table class="table table-sm table-striped">
+          <thead>
+            <tr>
+              <th>Título</th>
+              <th>Autor</th>
+              <th>Publicado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for libro in libros %}
+              <tr>
+                <td><a href="{% url 'libro_detail' libro.pk %}">{{ libro.titulo }}</a></td>
+                <td>{{ libro.autor.nombre }}</td>
+                <td>{{ libro.fecha_publicacion }}</td>
+                <td>
+                  <a class="btn btn-sm btn-outline-secondary" href="{% url 'libro_update' libro.pk %}">Editar</a>
+                  <a class="btn btn-sm btn-outline-danger" href="{% url 'libro_delete' libro.pk %}">Eliminar</a>
+                </td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="4">No hay libros.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        <a class="btn btn-link" href="{% url 'libro_list' %}">Ver todos los libros</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

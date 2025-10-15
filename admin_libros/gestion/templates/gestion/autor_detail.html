@@ -1,0 +1,20 @@
+<!-- gestion/templates/gestion/autor_detail.html -->
+{% extends 'gestion/base.html' %}
+{% block content %}
+  <h1>{{ autor.nombre }}</h1>
+  <p><strong>Correo:</strong> {{ autor.correo }}</p>
+  <p><strong>Nacionalidad:</strong> {{ autor.nacionalidad }}</p>
+  <p><strong>Nacimiento:</strong> {{ autor.fecha_nacimiento }}</p>
+  <p><strong>Biografía:</strong><br> {{ autor.biografia|linebreaks }}</p>
+
+  <h5>Libros del autor</h5>
+  <ul>
+    {% for libro in autor.libros.all %}
+      <li><a href="{% url 'libro_detail' libro.pk %}">{{ libro.titulo }}</a> ({{ libro.fecha_publicacion }})</li>
+    {% empty %}
+      <li>No hay libros registrados para este autor.</li>
+    {% endfor %}
+  </ul>
+
+  <a class="btn btn-secondary" href="{% url 'autor_list' %}">Volver</a>
+{% endblock %}

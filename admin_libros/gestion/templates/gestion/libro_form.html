@@ -1,0 +1,12 @@
+<!-- gestion/templates/gestion/libro_form.html -->
+{% extends 'gestion/base.html' %}
+{% block title %}{% if form.instance.pk %}Editar Libro{% else %}Crear Libro{% endif %}{% endblock %}
+{% block content %}
+  <h1>{% if form.instance.pk %}Editar Libro{% else %}Crear Libro{% endif %}</h1>
+
+  <form method="post">{% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-success" type="submit">Guardar</button>
+    <a class="btn btn-secondary" href="{% url 'libro_list' %}">Cancelar</a>
+  </form>
+{% endblock %}

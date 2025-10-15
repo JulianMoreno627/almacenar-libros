@@ -1,0 +1,40 @@
+<!-- gestion/templates/gestion/lista_libros.html -->
+{% extends 'gestion/base.html' %}
+{% block title %}Libros{% endblock %}
+{% block content %}
+<h1>Libros</h1>
+
+<a class="btn btn-primary mb-3" href="{% url 'libro_create' %}">Agregar Libro</a>
+
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Título</th>
+      <th>Autor</th>
+      <th>Género</th>
+      <th>Publicado</th>
+      <th>ISBN</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for libro in libros %}
+      <tr>
+        <td><a href="{% url 'libro_detail' libro.pk %}">{{ libro.titulo }}</a></td>
+        <td>{{ libro.autor.nombre }}</td>
+        <td>{{ libro.genero }}</td>
+        <td>{{ libro.fecha_publicacion }}</td>
+        <td>{{ libro.isbn }}</td>
+        <td>
+          <a class="btn btn-sm btn-secondary" href="{% url 'libro_update' libro.pk %}">Editar</a>
+          <a class="btn btn-sm btn-danger" href="{% url 'libro_delete' libro.pk %}">Eliminar</a>
+        </td>
+      </tr>
+    {% empty %}
+      <tr>
+        <td colspan="6">No hay libros registrados.</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

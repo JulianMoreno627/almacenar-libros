@@ -1,0 +1,12 @@
+<!-- gestion/templates/gestion/libro_confirm_delete.html -->
+{% extends 'gestion/base.html' %}
+{% block title %}Eliminar Libro{% endblock %}
+{% block content %}
+  <h1>Eliminar Libro</h1>
+  <p>¿Desea eliminar el libro <strong>{{ libro.titulo }}</strong> de <em>{{ libro.autor.nombre }}</em>?</p>
+
+  <form method="post">{% csrf_token %}
+    <button class="btn btn-danger" type="submit">Sí, eliminar</button>
+    <a class="btn btn-secondary" href="{% url 'libro_list' %}">Cancelar</a>
+  </form>
+{% endblock %}

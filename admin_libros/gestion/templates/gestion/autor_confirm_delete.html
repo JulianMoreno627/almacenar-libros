@@ -1,0 +1,10 @@
+<!-- gestion/templates/gestion/autor_confirm_delete.html -->
+{% extends 'gestion/base.html' %}
+{% block content %}
+  <h1>Eliminar Autor</h1>
+  <p>¿Desea eliminar a <strong>{{ autor.nombre }}</strong>?</p>
+  <form method="post">{% csrf_token %}
+    <button class="btn btn-danger" type="submit">Sí, eliminar</button>
+    <a class="btn btn-secondary" href="{% url 'autor_list' %}">Cancelar</a>
+  </form>
+{% endblock %}
